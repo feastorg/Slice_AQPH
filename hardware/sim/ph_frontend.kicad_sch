@@ -3683,7 +3683,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 80.01 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4669,7 +4669,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1u 25V X7R"
 			(at 105.41 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6064,7 +6064,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n C0G"
+		(property "Value" "2.2n 50V C0G"
 			(at 80.01 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7050,7 +7050,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1u 25V X7R"
 			(at 105.41 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
