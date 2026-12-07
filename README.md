@@ -1,14 +1,51 @@
-# Slice Template
+# Aqua pH Sensor (AQPH)
 
-Template for creating BREAD slices.
+AQPH reads a pH electrode for aquaponics and hydroponics experiments. The
+electrode plugs into a BNC jack (J2); a CA3140 (U2) and a TL081H (U4)
+scale its EMF onto the Nano's A0, covering pH 0-14 over 0-60 °C. Use a
+combination glass electrode of at most 500 MΩ, and calibrate with two
+buffers at the working temperature. The [pH front end](#ph-front-end)
+section below gives the span, trim and limits; a femtoamp input stage is
+planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
 
-## Introduction
+**Board:** S, 70 × 100 mm · **MCU:** Arduino Nano, socketed ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-[Short introduction on the project.]
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_AQPH/)
 
-## Usage
+## Connections
 
-[Explain how to use the project. Include examples and screenshots if applicable.]
+| Ref | Label on the board | What it carries |
+| --- | --- | --- |
+| J2 | none (BNC jack) | pH electrode: centre pin to U2's input through R1 (4.7M), shell to GND |
+
+## Nano pin map
+
+| Pin | Net | Purpose |
+| --- | --- | --- |
+| D2 | ESTOP | E-stop input, LOW = stop: bus pin 6 through R8 (1k), R9 (100k) to GND |
+| D3 | INT | slot bus INT |
+| D4 | SYNC | slot bus SYNC |
+| D5 | LED | status LED D1 (WS2812B-4020) |
+| A0 | pH_out | pH front-end output |
+| A4 / A5 | I2C_DAT / I2C_CLK | slot bus I2C |
+
+## Status
+
+- Built: not yet built. The silkscreen title reads "R1 11-2026".
+- Tested: no bench records. The front end has a SPICE check (see below).
+- Known issues: [#9](https://github.com/feastorg/Slice_AQPH/issues/9)
+  (buck block, part numbers, 10 uF lands, thermal spokes, routing and the
+  silk title, left after core v1) and [#2](https://github.com/feastorg/Slice_AQPH/issues/2)
+  (femtoamp input amplifier, guard ring and amplifier re-layout, for r2).
+
+## Use
+
+RV1 trims U2's gain; mid-travel is the nominal setting (see below).
+
+Firmware: none yet. Firmware for this board must read the e-stop (D2)
+with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
+requires of a G3 board.
 
 ## pH front end
 
@@ -52,10 +89,6 @@ depends on the part. Treat readings below 0.1 V or above 4.9 V as no electrode o
 The SPICE check in `hardware/sim/` (`python3 hardware/sim/check.py`)
 checks the span, gain, trim cap, bandwidth and clamp figures against the
 schematic.
-
-## Documentation
-
-Please refer to the [docs](/docs) for more info.
 
 ---
 
