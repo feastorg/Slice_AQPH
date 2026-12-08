@@ -5,7 +5,7 @@
 	(uuid "8caf5140-661f-4051-a64e-98f3797eadb5")
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / Aqua pH Sensor / SLC_AQPH / pH Amplifier")
+		(title "SLC_AQPH G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
 	)
