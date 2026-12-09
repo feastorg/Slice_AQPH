@@ -11,7 +11,7 @@ planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
 **Board:** S, 70 × 100 mm · **MCU:** Arduino Nano, socketed ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_AQPH/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_AQPH/)
 
 ## Connections
 
