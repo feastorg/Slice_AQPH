@@ -32,11 +32,13 @@ planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
 
 ## Status
 
-- Built: not yet built. The silkscreen title reads "R1 11-2026".
+- Built: not yet built. The silkscreen title reads
+  "BREAD Slice / Aqua pH Sensor / SLC_AQPH / G3 r1 12-2026".
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records. The front end has a SPICE check (see below).
 - Known issues: [#9](https://github.com/feastorg/Slice_AQPH/issues/9)
-  (buck block, part numbers, 10 uF lands, thermal spokes, routing and the
-  silk title, left after core v1) and [#2](https://github.com/feastorg/Slice_AQPH/issues/2)
+  (core v1 follow-ups) and [#2](https://github.com/feastorg/Slice_AQPH/issues/2)
   (femtoamp input amplifier, guard ring and amplifier re-layout, for r2).
 
 ## Use
