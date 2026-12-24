@@ -38,7 +38,7 @@ thermocouples with insulated junctions.
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP | E-stop input, LOW = stop: bus pin 6 through R8 (1k), R9 (100k) to GND |
+| D2 | ESTOP | E-stop input, LOW = stop: bus pin 6, R8 (1k), R9 (100k) to GND, through the buffer U5 |
 | D3 | INT | slot bus INT |
 | D4 | SYNC | slot bus SYNC |
 | D5 | LED | status LED D1 (WS2812B-4020) |
@@ -49,6 +49,8 @@ thermocouples with insulated junctions.
 
 - Built: not yet built. The silkscreen title reads
   "BREAD Slice / Aqua pH Sensor / SLC_AQPH / G3 r1 12-2026".
+- Soldered by hand: the Nano (A1), the WS2812B-4020 (D1), the bus socket (J1), the BNC
+  jack (J2), the trimmer RV1 and C5.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
 - Clean: after hand-soldering J2 and C5, wash J2, R1, C5 and U2 with isopropyl
@@ -70,12 +72,18 @@ near 4.7 V. The reading at pH 7 does not move, because its offset follows the ra
 the distance from pH 7 reads about 6 % too large (0.19 pH at pH 4). Do not scale the
 counts: calibrate and measure on the same supply.
 
-**USB.** A USB cable in the Nano puts about 4 V on the +12V of a Loaf that has
-no power. Power the Loaf, or take the slice out first.
+**USB.** The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at
+about 6.7 V (7.4 V at most), so it stays off while only USB feeds the Slice. USB still puts
+about 4 V on the bus of an unpowered Loaf: do not plug USB into a Slice there. Unplug it
+before you switch the Loaf off: other Slices may lack this protection.
 
-Firmware: none yet. Firmware for this board must read the e-stop (D2)
-with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
-requires of a G3 board.
+Firmware: none yet.
+
+**The Nano's pin D2 is the stack's e-stop.** Never make it an output and never switch
+its pull-up on: U5 keeps such a sketch from holding the other Slices at run, but this
+Slice would no longer see a stop. Do not run example sketches that use pins 2 to 5: D3,
+D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
 
 ## pH front end
 
