@@ -8,10 +8,11 @@
 # the nominal setting: Rtop = 156.5k, Rbot = 52.4k, G = 3.9866. U4 (TL081H) is an inverting
 # summer, + input at GND:
 #   U4_OUT = -(R6/R4) U2_OUT - (R6/R5) V(-5V) = 0.4 |V(-5V)| - U2_OUT,
-# to the Nano's A0 (PH_OUT, A1 pin 19) through R7 4.7k, with D2 (BAT54) from A0 to GND.
+# to the Nano's A0 (PH_OUT, A1 pin 19) through R7 1k, with D2 (BAT54) from A0 to GND.
 # PH_OUT = U4_OUT less R7 times D2's reverse leakage. D2 is the Nexperia BAT54 model
 # (models/bat54.lib: IS = 2.117e-7, N = 1, RS = 2.7, beside 18 Mohm), so the leakage is
-# VR / 18M + IS: 4.7k (1.9886 / 18M + 0.2117 uA) = 1.52 mV at pH 7, 1.0 .. 2.0 mV over the span.
+# VR / 18M + IS: 1k (1.9886 / 18M + 0.2117 uA) = 0.32 mV at pH 7, 0.2 .. 0.4 mV over the span. The data sheet
+# allows D2 far more: at 85 C (20 uA) 1k keeps it to 20 mV, where 4.7k gave 94 mV.
 #
 # -5V: the TPS60400 is unregulated, -(5 V - Ro I) with Ro ~ 15 ohm (SLVS324C 8.3.1). The load is
 # U4's model supply current 0.9375 mA + U2's 1.6 mA + R5's 5 V / 75k = 2.604 mA, so
@@ -28,11 +29,11 @@
 # The trim's cap: at maximum gain (4.186) A0 crosses 0 V at an EMF of
 # 1.9844 / 4.1864 + 1.047 mV = 475.1 mV, above pH 0 at 60 C (462.7 mV): A0 = 0.051 V there.
 #
-# Clamp: with U4's output at V, I = (|V| - Vd) / 4.7k and Vd = Vt ln(I / IS + 1) + I RS
-# (Vt = 25.865 mV at 27 C). At the -5V rail (V = -4.96 V, U4 saturated low): I = 1.008 mA,
-# A0 = -0.2218 V; the data sheet's VF is at most 320 mV at 1 mA (BAT54, 1 July 2022, Table 7),
-# so A0 stays above about -0.33 V on any part, inside the ATmega328P's -0.5 V pin limit, and
-# D2 carries 1 mA of its 200 mA rating. 4.7k plus U4's output is under the 10 kohm source
+# Clamp: with U4's output at V, I = (|V| - Vd) / 1k and Vd = Vt ln(I / IS + 1) + I RS
+# (Vt = 25.865 mV at 27 C). At the -5V rail (V = -4.96 V, U4 saturated low): I = 4.689 mA,
+# A0 = -0.2715 V; the data sheet's VF is at most 400 mV at 10 mA (BAT54, 1 July 2022, Table 7),
+# so A0 stays above -0.40 V on any part, inside the ATmega328P's -0.5 V pin limit, and
+# D2 carries 5 mA of its 200 mA rating. 1k plus U4's output is under the 10 kohm source
 # impedance the ATmega328P ADC is specified for.
 #
 # Absolute DC points carry the real parts' offset budget before calibration, as rtol:
@@ -59,44 +60,44 @@ mirrors = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "C5", "C6", "RV1", "D2", "U
 
 # DC: V3 (probe EMF) swept -0.6 .. +0.8 V.
 
-# pH 7 (0 mV): 1.9886 V at U4, 1.9871 V at A0 after D2's 1.52 mV; rtol 0.0903 / 1.9871
+# pH 7 (0 mV): 1.9886 V at U4, 1.9883 V at A0 after D2's 0.32 mV; rtol 0.0903 / 1.9883
 [[measure]]
 name = "a0_ph7"
 analysis = "dc"
 meas = "find v(/ph_out) at=0"
-expect = 1.9871
+expect = 1.9883
 rtol = 0.046
 
-# pH 0 at 25 C (+414.1 mV): 1.9886 - 3.9866 * 0.41412 = 0.3376 V, 0.3365 V at A0; rtol 0.0903 / 0.3365
+# pH 0 at 25 C (+414.1 mV): 1.9886 - 3.9866 * 0.41412 = 0.3376 V, 0.3374 V at A0; rtol 0.0903 / 0.3374
 [[measure]]
 name = "a0_ph0"
 analysis = "dc"
 meas = "find v(/ph_out) at=0.41412"
-expect = 0.3365
+expect = 0.3374
 rtol = 0.27
 
-# pH 4 (+177.5 mV): 1.2810 V, 1.2797 V at A0; rtol 0.0903 / 1.2797
+# pH 4 (+177.5 mV): 1.2810 V, 1.2807 V at A0; rtol 0.0903 / 1.2807
 [[measure]]
 name = "a0_ph4"
 analysis = "dc"
 meas = "find v(/ph_out) at=0.17748"
-expect = 1.2797
+expect = 1.2807
 rtol = 0.071
 
-# pH 10 (-177.5 mV): 2.6961 V, 2.6944 V at A0; rtol 0.0903 / 2.6944
+# pH 10 (-177.5 mV): 2.6961 V, 2.6957 V at A0; rtol 0.0903 / 2.6957
 [[measure]]
 name = "a0_ph10"
 analysis = "dc"
 meas = "find v(/ph_out) at=-0.17748"
-expect = 2.6944
+expect = 2.6957
 rtol = 0.034
 
-# pH 14 at 25 C (-414.1 mV): 3.6395 V, 3.6376 V at A0; rtol 0.0903 / 3.6376
+# pH 14 at 25 C (-414.1 mV): 3.6395 V, 3.6391 V at A0; rtol 0.0903 / 3.6391
 [[measure]]
 name = "a0_ph14"
 analysis = "dc"
 meas = "find v(/ph_out) at=-0.41412"
-expect = 3.6376
+expect = 3.6391
 rtol = 0.025
 
 # U2 input at 0 V EMF: -10 pA * 104.7 Mohm = -1.047 mV (the stand-in's input current)
@@ -122,20 +123,20 @@ analysis = "dc"
 meas = "find v(/u4_n) at=0"
 
 # Over-range, nominal gain: pH 0 at 60 C (+462.7 mV): 1.9886 - 3.9866 * 0.46273 = 0.1438 V,
-# 0.1428 V at A0. rtol 0.2 holds it in 0.114 .. 0.171 V (the model puts it 22 mV low): above 0.1 V.
+# 0.1436 V at A0. rtol 0.2 holds it in 0.114 .. 0.171 V (the model puts it 22 mV low): above 0.1 V.
 [[measure]]
 name = "a0_ph0_60c"
 analysis = "dc"
 meas = "find v(/ph_out) at=0.46273"
-expect = 0.1428
+expect = 0.1436
 rtol = 0.2
 
-# Over-range, nominal gain: pH 14 at 60 C (-462.7 mV): 3.8333 V, 3.8313 V at A0 (below 4.9 V)
+# Over-range, nominal gain: pH 14 at 60 C (-462.7 mV): 3.8333 V, 3.8329 V at A0 (below 4.9 V)
 [[measure]]
 name = "a0_ph14_60c"
 analysis = "dc"
 meas = "find v(/ph_out) at=-0.46273"
-expect = 3.8313
+expect = 3.8329
 rtol = 0.02
 
 # Informational: pH 0 and pH 14 at 0 C (+/-379.4 mV): by hand 0.4750 V and 3.4991 V
@@ -166,12 +167,12 @@ analysis = "dc"
 meas = "find v(/ph_out_200) at=0.46273"
 
 # Over-range, maximum gain: pH 14 at 60 C: 1.9844 + 4.1864 * (0.46273 + 1.047 mV) = 3.9259 V,
-# 3.9239 V at A0 (below 4.9 V)
+# 3.9255 V at A0 (below 4.9 V)
 [[measure]]
 name = "a0_ph14_60c_max"
 analysis = "dc"
 meas = "find v(/ph_out_200) at=-0.46273"
-expect = 3.9239
+expect = 3.9255
 rtol = 0.02
 
 # Informational: U2's ceiling at maximum gain (stand-in: V+ - 2.0 V less a clamp-diode drop;
@@ -183,29 +184,29 @@ meas = "max v(/u2_out_200)"
 
 # A0 with U2 at its ceiling (+800 mV: 4.1864 * 0.8 = 3.35 V asked of U2), as with the probe
 # unplugged once U2's input drifts high: U4_OUT = 1.9844 - 3.029 (the stand-in's ceiling)
-# - 22 mV (the TL08xH model's offset) = -1.067 V, which R7 and D2 clamp: I = 0.190 mA,
-# A0 = -0.1763 V.
+# - 22 mV (the TL08xH model's offset) = -1.067 V, which R7 and D2 clamp: I = 0.850 mA,
+# A0 = -0.2169 V.
 [[measure]]
 name = "a0_u2_ceiling"
 analysis = "dc"
 meas = "find v(/ph_out_200) at=0.8"
-expect = -0.1763
+expect = -0.2169
 rtol = 0.03
 
-# Fault: A0 with U4's output held at the -5V rail (V6 = -4.96 V into R107, D102): -0.2218 V
+# Fault: A0 with U4's output held at the -5V rail (V6 = -4.96 V into R107, D102): -0.2715 V
 [[measure]]
 name = "fault_a0"
 analysis = "dc"
 meas = "find v(/a0_fault) at=0"
-expect = -0.2218
+expect = -0.2715
 rtol = 0.02
 
-# Fault: clamp current through R107 and D102 into V6's + terminal: 1.008 mA
+# Fault: clamp current through R107 and D102 into V6's + terminal: 4.689 mA
 [[measure]]
 name = "fault_clamp_current"
 analysis = "dc"
 meas = "find i(v6) at=0"
-expect = 1.0081e-3
+expect = 4.6885e-3
 rtol = 0.01
 
 # TRAN: V3 steps 0 -> 0.1 V at 0.1 s. Input time constant tau = (R100 + R1) C5 = 230.3 ms;

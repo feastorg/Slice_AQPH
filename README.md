@@ -17,7 +17,13 @@ planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J2 | none (BNC jack) | pH electrode: centre pin to U2's input through R1 (4.7M), shell to GND |
+| J2 | pH PROBE (BNC jack) | pH electrode: centre pin to U2's input through R1 (4.7M), shell to GND |
+
+**Probes in one tank.** The probe input is not isolated, and the BNC shell is the
+board's ground. Do not share a tank with an earthed pump or heater unless the
+Loaf's supply floats and no USB cable is connected: a current through the water
+upsets the reading and can damage the reference electrode. Power AQEC off
+while you read pH in the same water.
 
 ## Nano pin map
 
@@ -36,6 +42,10 @@ planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
   "BREAD Slice / Aqua pH Sensor / SLC_AQPH / G3 r1 12-2026".
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
+- Clean: after hand-soldering J2 and C5, wash J2, R1, C5 and U2 with isopropyl
+  alcohol on both sides and dry them. Keep fingers and no-clean flux residue off.
+  U2's input has no guard: 85 GΩ of leakage to its -5 V pin already gives an error
+  of 0.1 pH with a 100 MΩ electrode.
 - Tested: no bench records. The front end has a SPICE check (see below).
 - Known issues: [#9](https://github.com/feastorg/Slice_AQPH/issues/9)
   (core v1 follow-ups) and [#2](https://github.com/feastorg/Slice_AQPH/issues/2)
@@ -43,7 +53,15 @@ planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
 
 ## Use
 
-RV1 trims U2's gain; mid-travel is the nominal setting (see below).
+RV1 trims U2's gain; clockwise raises it, and mid-travel is the nominal setting
+(see below).
+
+**Supply.** The Nano's ADC measures against its 5 V rail. On USB alone that rail is
+near 4.7 V and every count reads about 6 % high (0.19 pH at pH 4). Calibrate and measure on the
+same supply.
+
+**USB.** A USB cable in the Nano puts about 4 V on the +12V of a Loaf that has
+no power. Power the Loaf, or take the slice out first.
 
 Firmware: none yet. Firmware for this board must read the e-stop (D2)
 with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-polarity)
@@ -53,7 +71,7 @@ requires of a G3 board.
 
 The pH electrode connects to the BNC (J2). U2 (CA3140) amplifies its EMF and
 U4 (TL081H) inverts it about a 1.98 V offset taken from the -5 V rail. The
-result reaches the Nano's A0 through R7 (4.7 kΩ); D2 (BAT54) clamps A0 to
+result reaches the Nano's A0 through R7 (1 kΩ); D2 (BAT54) clamps A0 to
 ground if U4 swings negative.
 
 | | |
@@ -68,7 +86,8 @@ ground if U4 swings negative.
 At maximum trim A0 reaches 0 V only past an EMF of 475 mV, beyond pH 0 at
 60 °C (463 mV); pH 14 at 60 °C reads 3.92 V. These are nominal figures:
 before calibration the op-amps' offsets and input current can move A0 by up
-to about ±90 mV (about ±0.4 pH).
+to about ±90 mV (about ±0.4 pH). The 1 % resistors add about ±40 mV of offset and
+3.5 % of gain, so the worst part clips at pH 0 and 60 °C.
 
 **Electrode.** Use a combination glass electrode of at most 500 MΩ near room
 temperature. U2's input current (10 pA typical, 50 pA maximum at 25 °C in
@@ -80,11 +99,16 @@ an insulation resistance of at least 100 GΩ at 25 °C; with the electrode it
 forms a divider that reads 0.1 % low on a 100 MΩ electrode and 1 % low on
 1 GΩ, which the calibration takes out.
 Calibrate with two buffers (pH 7 and pH 4 or 10) at the working temperature,
-and correct the slope for temperature in firmware (0.198 mV/K per pH).
+and correct the slope for temperature in firmware (0.198 mV/K per pH). This board
+does not measure temperature: take it from another sensor.
+
+**Shorted electrode.** A shorted probe, a wet connector or cracked glass reads pH 7
+(A0 near 1.99 V), a normal value. If A0 does not move between two buffers, the
+electrode or its cable is shorted.
 
 **No electrode.** With the BNC open, U2's input floats on C5 (2.2 nF) and its
 input current walks it to one rail (about 5 mV/s at 10 pA, about 18 mV/s at
-A0). A0 then sits either at about -0.2 V, held by D2 (the ADC reads 0), or
+A0). A0 then sits either at about -0.3 V, held by D2 (the ADC reads 0), or
 near the +5 V rail at U4's positive limit (close to full scale); which one
 depends on the part. Treat readings below 0.1 V or above 4.9 V as no electrode or over-range.
 
