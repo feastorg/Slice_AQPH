@@ -19,6 +19,10 @@ planned for r2 ([#2](https://github.com/feastorg/Slice_AQPH/issues/2)).
 | --- | --- | --- |
 | J2 | pH PROBE (BNC jack) | pH electrode: centre pin to U2's input through R1 (4.7M), shell to GND |
 
+**Only a pH electrode goes in this jack.** The other water slices use the same BNC,
+and a wrong probe can read as a normal value: an oxygen probe at 42 mV reads pH 6.3,
+an ORP probe at +220 mV reads pH 3.3.
+
 **Probes in one tank.** The probe input is not isolated, and the BNC shell is the
 board's ground. Do not share a tank with an earthed pump or heater unless the
 Loaf's supply floats and no USB cable is connected: a current through the water
@@ -62,8 +66,9 @@ RV1 trims U2's gain; clockwise raises it, and mid-travel is the nominal setting
 (see below).
 
 **Supply.** The Nano's ADC measures against its 5 V rail. On USB alone that rail is
-near 4.7 V and every count reads about 6 % high (0.19 pH at pH 4). Calibrate and measure on the
-same supply.
+near 4.7 V. The reading at pH 7 does not move, because its offset follows the rail, but
+the distance from pH 7 reads about 6 % too large (0.19 pH at pH 4). Do not scale the
+counts: calibrate and measure on the same supply.
 
 **USB.** A USB cable in the Nano puts about 4 V on the +12V of a Loaf that has
 no power. Power the Loaf, or take the slice out first.
@@ -103,9 +108,13 @@ C5 (2.2 nF across U2's input) is a C0G part, KEMET C0805C222J5GACTU, with
 an insulation resistance of at least 100 GΩ at 25 °C; with the electrode it
 forms a divider that reads 0.1 % low on a 100 MΩ electrode and 1 % low on
 1 GΩ, which the calibration takes out.
-Calibrate with two buffers (pH 7 and pH 4 or 10) at the working temperature,
+Calibrate with the slice in its closed case, after 30 minutes under power: U2's input
+current depends on the board's temperature. Repeat if the case gets 10 °C warmer or cooler.
+Use two buffers (pH 7 and pH 4 or 10) at the water's working temperature,
 and correct the slope for temperature in firmware (0.198 mV/K per pH). This board
 does not measure temperature: take it from another sensor.
+Then expect about ±0.12 pH, ±0.3 pH at worst, with a 100 MΩ electrode and a case up to
+20 °C warmer than at calibration: calculated, without the electrode's own error.
 
 **Shorted electrode.** A shorted probe, a wet connector or cracked glass reads pH 7
 (A0 near 1.99 V), a normal value. If A0 does not move between two buffers, the
