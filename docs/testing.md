@@ -25,7 +25,8 @@ repeat it before you go on. The simulation of the front end: [README](../README.
 - **Where to clip.** Ground is J2's shell. Oscilloscope ground only there, never on J2's centre: an
   earthed oscilloscope or a PC earths the board, which is harmless until an electrode stands in earthed
   water. "+12V" is the bare pad of D3, which is not fitted, nearer the bus socket J1, "+5V" the Nano's 5V
-  pin, "−5V" the end of C11 nearer the board's title, "A0" the end of R7 nearer D2.
+  pin (with the Nano out: the 4th hole from the end away from "USB", on the side away from the bus
+  socket), "−5V" the end of C11 nearer the board's title, "A0" the end of R7 nearer D2.
 
 ## Before power
 
@@ -107,9 +108,10 @@ This Slice drives nothing, so a stop has nothing to switch off here. It must rea
 
 ## An hour in the case
 
-11. On the Loaf or the bench supply, clips together, the case closed as far as the leads allow. Note A0,
-    +5V and −5V at the start and after one hour: A0 has moved by less than 30 mV (my own limit), and
-    nothing on the board is too hot to touch.
+11. Back on the bench supply: everything off, the supply's wires as under First power, polarity checked
+    with the meter again, limit 0.3 A. Clips together, the case closed as far as the leads allow. Note A0,
+    +5V and −5V at the start and after one hour. Read them with the case open, then close it. A0 has moved
+    by less than 30 mV (my own limit), and nothing on the board is too hot to touch.
     - If it moved more, but by 0.4 of what −5V moved: look at U1 and U3. If not: at U2, U4 and RV1.
 
 ## Electrode
