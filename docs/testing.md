@@ -24,14 +24,14 @@ repeat it before you go on. The simulation of the front end: [README](../README.
   V. **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
 - **Where to clip.** Ground is J2's shell. Oscilloscope ground only there, never on J2's centre: an
   earthed oscilloscope or a PC earths the board, which is harmless until an electrode stands in earthed
-  water. "+12V" is the end of D3 nearer the bus socket J1, "+5V" the Nano's 5V pin, "−5V" the end of C11
-  nearer the board's title, "A0" the end of R7 nearer D2.
+  water. "+12V" is the bare pad of D3, which is not fitted, nearer the bus socket J1, "+5V" the Nano's 5V
+  pin, "−5V" the end of C11 nearer the board's title, "A0" the end of R7 nearer D2.
 
 ## Before power
 
-1. **Look.** Lay the board on something that does not conduct, with the Nano out and J2 empty. D3: the
-   band faces C19. C19: plus at the "+". Wash the flux off J2, R1, C5 and U2 as the README says ("Clean"),
-   and let them dry: step 8 fails on a dirty board.
+1. **Look.** Lay the board on something that does not conduct, with the Nano out and J2 empty. D3, C19 and
+   C20 stay empty. Wash the flux off J2, R1, C5 and U2 as the README says ("Clean"), and let them dry:
+   step 8 fails on a dirty board.
 2. **Measure,** meter on ohms. A climbing reading can take a minute.
 
    | Red lead | Black lead | Good | If not |
@@ -40,7 +40,7 @@ repeat it before you go on. The simulation of the front end: [README](../README.
    | +5V (socket, 5V) | GND | climbs above 1 kΩ | near 0: a short near U1, L1 or D1 |
    | GND | −5V | climbs above 1 kΩ | near 0: a short near U3, C10 or C16 |
    | U1 pin 1 (back, at `*`), on the pin itself | +5V | under 1 Ω | open: solder it. Without it +5V follows the 12 V and destroys D1, U2 and U4 |
-   | J2's centre | J2's shell | no reading, above 20 MΩ | 4.7 MΩ: C5 is shorted. Anything else: wash again |
+   | J2's centre | J2's shell | no reading, above 20 MΩ | 4.7 MΩ: C5 is shorted. Less: wash again. If it stays the same, go on: step 8 decides |
 
 ## First power
 
@@ -49,11 +49,11 @@ A**. Check the polarity at the wire ends with the meter first. Pin 3, beside the
 SCL: 12 V must not touch it. Use the output switch, not a live plug. J2 empty.
 
 3. Nano out. Set 6 V and switch on: +5V stays near 0 V. Raise it slowly to 12 V: +5V comes at 7.1 to 8.1 V
-   and reads 4.95 to 5.10 V, −5V reads −4.8 to −5.1 V (calculated), the socket's VIN reads 11.0 to 11.8 V,
-   and under 0.05 A flows. Lower the supply: +5V goes at 6.1 to 7.4 V.
-   - +5V above 5.2 V: the 12 V off at once, then check U1's pin 1. Supply at its limit: back to step 2.
-   - +5V missing, or at other voltages: check R10, R11, U1 and L1. −5V missing: U3 and C12. VIN near 0: D3
-     is turned round.
+   and reads 4.95 to 5.10 V, −5V reads −4.8 to −5.1 V (calculated), and under 0.05 A flows. Lower the
+   supply: +5V goes at 6.1 to 7.4 V.
+   - +5V above 5.2 V: the 12 V off at once, then check U1's pin 1. From 5.1 to 5.2 V: write it down and go
+     on. Supply at its limit: back to step 2.
+   - +5V missing, or at other voltages: check R10, R11, U1 and L1. −5V missing: U3 and C12.
 
 ## USB and 12 V together
 
@@ -83,9 +83,9 @@ From here on: 12 V on first, then USB. Meter on A0 and J2's shell.
    - A0 at −0.3 V: the whole cell is on J2. Outside 3.6 to 4.4: check R2 to R6 and RV1. The two ways
      differ: check −5V.
 8. **Leakage, the step that finds a dirty board.** Clips together, wait for S, then pull the BNC lead out
-   of J2 and keep your hands away. A0 walks off slowly, up or down: about 18 mV per second, and 90 at most
-   (calculated from U2's input current, 10 pA typical, 50 pA at most). After some minutes it stays near
-   −0.3 V or near +5 V. Both are right.
+   of J2 and keep your hands away. A0 may jump as the plug comes out. Time the walk after that. A0 walks
+   off slowly, up or down: about 18 mV per second, and 90 at most (calculated from U2's input current, 10
+   pA typical, 50 pA at most). After some minutes it stays near −0.3 V or near +5 V. Both are right.
    - Faster than 90 mV per second: wash and dry J2, R1, C5 and U2 again. At one end within a second: check
      C5.
 
@@ -108,8 +108,8 @@ This Slice drives nothing, so a stop has nothing to switch off here. It must rea
 ## An hour in the case
 
 11. On the Loaf or the bench supply, clips together, the case closed as far as the leads allow. Note A0,
-    +5V and −5V at the start and after one hour: A0 has moved by less than 30 mV (calculated), and nothing
-    on the board is too hot to touch.
+    +5V and −5V at the start and after one hour: A0 has moved by less than 30 mV (my own limit), and
+    nothing on the board is too hot to touch.
     - If it moved more, but by 0.4 of what −5V moved: look at U1 and U3. If not: at U2, U4 and RV1.
 
 ## Electrode
@@ -123,9 +123,9 @@ thermocouple in them.
     mV of zero). Rinse, then pH 4: A0 falls by 0.63 to 0.75 V (calculated).
     - A0 stays at S in both: the electrode, its plug or its cable is shorted. A0 walks to one end: the
       electrode or its cable is open. It falls by less: an old electrode, or it was not left long enough.
-13. Leave it in pH 4 and pull the USB cable out: A0 moves by less than 20 mV. If it jumps, a current flows
-    through the electrode to earth: find what earths the beaker. In both cases switch off, take the
-    electrode out, rinse it, and put its cap back on with storage solution.
+13. Leave it in pH 4 and pull the USB cable out: A0 moves by less than 20 mV (my own limit). If it jumps,
+    a current flows through the electrode to earth: find what earths the beaker. In both cases switch off,
+    take the electrode out, rinse it, and put its cap back on with storage solution.
 
 **A board that passes this page is still not ready for** a tank: read "Probes in one tank" in the README
 first. It has no firmware, so no calibration and no temperature correction, and the bus lines SDA, SCL,
